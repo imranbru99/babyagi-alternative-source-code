@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}{{with .Say}}<div class="halt" role="alert"><p><b>Not saved.</b> {{.}}</p></div>{{end}}<form method="post" action="/app/goals" class="form wide">{{with .Recipe}}<input type="hidden" name="recipe" value="{{.id}}"><p class="note">The steps of the recipe “{{.name}}” become the first tasks.</p>{{end}}{{template "goalfields" .}}<div class="row"><button class="btn">Start the goal</button><a class="btn ghost" href="/app/goals">Cancel</a></div></form>
+{{template "append" .}}{{end}}
