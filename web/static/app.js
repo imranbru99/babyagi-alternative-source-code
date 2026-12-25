@@ -67,7 +67,7 @@
       say.textContent = e ? `${when}: ${t ? '#' + t.n + ' ' : ''}${e.w}${d.names[e.u] ? ', ' + d.names[e.u] : ''}. ${size[i - 1]} open.` : 'The beginning: no tasks yet.';
       cur.setAttribute('x1', X(i)); cur.setAttribute('x2', X(i));
     };
-    slide.value = n; show(n); let timer = 0; const halt = () => { clearInterval(timer); timer = 0; play.textContent = 'Play from the start'; };
+    slide.value = n; show(n); let timer = 0; const halt = () => { clearInterval(timer); timer = 0; play.textContent = +slide.value > 0 && +slide.value < n ? 'Play on' : 'Play from the start'; };
     slide.oninput = () => { halt(); show(+slide.value); };
     play.onclick = () => { if (timer) return halt(); if (+slide.value >= n) slide.value = 0; play.textContent = 'Stop'; timer = setInterval(() => { slide.value = +slide.value + 1; show(+slide.value); if (+slide.value >= n) halt(); }, Math.max(60, Math.min(700, 24000 / Math.max(1, n)))); };
   }).catch(() => { at.textContent = 'The tree could not be loaded. Load the page again.'; });
