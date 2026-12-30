@@ -820,7 +820,7 @@ func (s *service) treeData(c *ctx) error {
 // noFormula keeps spreadsheet programs from running a text.
 func noFormula(rec []string) []string {
 	for i := range rec {
-		if rec[i] != "" && strings.ContainsRune("=+-@\t", rune(rec[i][0])) {
+		if formulaStart(rec[i]) {
 			if _, err := strconv.ParseFloat(rec[i], 64); err != nil {
 				rec[i] = "'" + rec[i]
 			}
@@ -934,4 +934,10 @@ func (s *service) exportText(c *ctx) error {
 	c.W.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="goal-%d.md"`, g.I("id")))
 	_, err = c.W.Write([]byte(o.String()))
 	return err
+}
+
+// formulaStart tells whether a spreadsheet could run the text as a formula, also after blanks or with full-width signs.
+func formulaStart(s string) bool {
+	t := strings.TrimLeft(s, " \t\r\n\u00a0\ufeff\u3000")
+	return t != "" && strings.ContainsRune("=+-@＝＋－＠", []rune(t)[0]) || s != "" && strings.ContainsRune("\t\r", rune(s[0]))
 }
